@@ -1,0 +1,14 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.9
+alembic==1.20.1
+pydantic==2.14.4
+pydantic-settings==2.16.3
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
+APScheduler==3.11.3
+python-multipart==0.0.34
+email-validator==2.4.0
+psycopg[binary]==3.3.9
+httpx==0.28.1
+requests==2.34.2
