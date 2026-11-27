@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.core.database import SessionLocal
+from app.models.organization import Organization
 from app.workers.scheduler import start_scheduler, shutdown_scheduler
 
 from app.api.auth import router as auth_router
@@ -21,6 +23,17 @@ from app.api.knowledge import router as knowledge_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    db = SessionLocal()
+    try:
+        organization = db.query(Organization).filter(
+            Organization.name == "NexOps Demo Organization"
+        ).first()
+        if organization is None:
+            db.add(Organization(name="NexOps Demo Organization"))
+            db.commit()
+    finally:
+        db.close()
+
     if settings.ENABLE_SCHEDULER:
         start_scheduler()
     try:
