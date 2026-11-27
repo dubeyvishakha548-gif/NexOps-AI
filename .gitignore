@@ -1,0 +1,29 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Database and local backups
+*.db
+*.db-journal
+*.sqlite3
+*.bak
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local logs
+*.log

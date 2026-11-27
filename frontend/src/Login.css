@@ -1,0 +1,123 @@
+﻿.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at top, #172b42 0%, #0b1220 55%, #080d18 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px;
+  background: rgba(17, 29, 47, 0.94);
+  border: 1px solid rgba(214, 181, 109, 0.22);
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.38);
+}
+
+.login-brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #d6b56d, #a98745);
+  color: #101827;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.login-brand {
+  margin-top: 18px;
+  color: #edf2f8;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.login-brand span {
+  color: #d6b56d;
+}
+
+.login-subtitle {
+  margin-top: 5px;
+  color: #8191a8;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.login-heading {
+  margin: 38px 0 25px;
+}
+
+.login-heading h1 {
+  margin: 0;
+  color: #edf2f8;
+  font-size: 27px;
+}
+
+.login-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-card label {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 9px;
+  border: 1px solid #2a3a50;
+  border-radius: 9px;
+  background: #0c1727;
+  color: #edf2f8;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #19a88a;
+  box-shadow: 0 0 0 3px rgba(25, 168, 138, 0.12);
+}
+
+.login-card button {
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #168b75, #19a88a);
+  color: white;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.login-card button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.login-error {
+  color: #ff9b9b;
+  background: rgba(220, 70, 70, 0.1);
+  border: 1px solid rgba(220, 70, 70, 0.25);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.login-security {
+  margin-top: 28px;
+  color: #8191a8;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
