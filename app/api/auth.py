@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.config import settings
 from app.core.security import hash_password, verify_password, create_access_token
 from app.core.dependencies import get_current_user
 from app.models.user import User
@@ -24,6 +25,7 @@ def signup(user_data: UserCreate, db: Session = Depends(get_db)):
         full_name=user_data.full_name,
         email=str(user_data.email),
         hashed_password=hash_password(user_data.password),
+        role="admin" if settings.ADMIN_EMAIL and str(user_data.email).lower() == settings.ADMIN_EMAIL.lower() else "operator",
     )
 
     db.add(new_user)
@@ -51,6 +53,11 @@ def login(login_data: LoginRequest, db: Session = Depends(get_db)):
 
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is inactive")
+    if settings.ADMIN_EMAIL and user.email.lower() == settings.ADMIN_EMAIL.lower() and user.role != "admin":
+        user.role = "admin"
+        db.commit()
+        db.refresh(user)
+
 
     return {
         "access_token": create_access_token(user.id),
@@ -117,8 +124,17 @@ def oauth2_login(
 
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is inactive")
+    if settings.ADMIN_EMAIL and user.email.lower() == settings.ADMIN_EMAIL.lower() and user.role != "admin":
+        user.role = "admin"
+        db.commit()
+        db.refresh(user)
+
 
     return {
         "access_token": create_access_token(user.id),
         "token_type": "bearer",
     }
+
+
+
+
