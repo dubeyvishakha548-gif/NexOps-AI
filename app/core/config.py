@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "sqlite:///./nexops_ai.db"
     SECRET_KEY: str
+    ADMIN_EMAIL: str | None = None
 
     CORS_ORIGINS: str = "http://localhost:5173"
 

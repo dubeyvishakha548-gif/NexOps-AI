@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.models.organization import Organization
+from app.models.user import User
 from app.workers.scheduler import start_scheduler, shutdown_scheduler
 
 from app.api.auth import router as auth_router
@@ -31,6 +32,14 @@ async def lifespan(app: FastAPI):
         if organization is None:
             db.add(Organization(name="NexOps Demo Organization"))
             db.commit()
+
+        if settings.ADMIN_EMAIL:
+            admin_user = db.query(User).filter(
+                User.email == settings.ADMIN_EMAIL
+            ).first()
+            if admin_user and admin_user.role != "admin":
+                admin_user.role = "admin"
+                db.commit()
     finally:
         db.close()
 
