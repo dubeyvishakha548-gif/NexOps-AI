@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.dependencies import require_role
 from app.models.monitored_service import MonitoredService
+from app.models.audit_log import AuditLog
 from app.models.organization import Organization
 from app.models.user import User
 
@@ -51,6 +52,15 @@ def create_service(
     db.add(service)
     db.commit()
     db.refresh(service)
+    audit_log = AuditLog(
+        user_id=current_user.id,
+        action="SERVICE_CREATED",
+        resource_type="service",
+        resource_id=service.id,
+        details={"name": service.name, "endpoint_url": service.endpoint_url},
+    )
+    db.add(audit_log)
+    db.commit()
 
     return {
         "message": "Service registered successfully",
@@ -112,6 +122,15 @@ def update_service(
 
     db.commit()
     db.refresh(service)
+    audit_log = AuditLog(
+        user_id=current_user.id,
+        action="SERVICE_UPDATED",
+        resource_type="service",
+        resource_id=service.id,
+        details={"name": service.name, "endpoint_url": service.endpoint_url},
+    )
+    db.add(audit_log)
+    db.commit()
 
     return {
         "message": "Service updated successfully",
@@ -134,6 +153,15 @@ def delete_service(
     if not service:
         raise HTTPException(status_code=404, detail="Service not found")
 
+
+    audit_log = AuditLog(
+        user_id=current_user.id,
+        action="SERVICE_DELETED",
+        resource_type="service",
+        resource_id=service.id,
+        details={"name": service.name, "endpoint_url": service.endpoint_url},
+    )
+    db.add(audit_log)
     db.delete(service)
     db.commit()
 
@@ -181,3 +209,8 @@ async def check_registered_service(
             if incident else None
         ),
     }
+
+
+
+
+
